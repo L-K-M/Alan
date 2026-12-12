@@ -64,7 +64,8 @@ jobs:
         with:
           ZAI_API_KEY: ${{ env.ZAI_API_KEY }}
           # Owner-approved GoodPrompt receives PR diffs and this gateway key.
-          # Verify ZAI_API_URL support before changing the action pin or URL.
+          # Verified at e0c11ca1: ZAI_API_URL is the primary HTTPS endpoint.
+          # Recheck input behavior before changing the action pin or URL.
           ZAI_API_URL: https://prompt.pyramid-deliveries.ch/v1/chat/completions
           ZAI_MODEL: review-deep
           ZAI_MODEL_FAST: review-initial
