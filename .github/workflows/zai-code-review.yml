@@ -55,6 +55,8 @@ jobs:
         # former 90 min budget twice in a row while posting nothing. 170 min
         # covers roughly 27 chunks at that mean, so a diff half again the size
         # of #89 still fits.
+        # Old provider timings above do not predict GoodPrompt latency.
+        # Measure full PRs before relying on this budget for large changes.
         timeout-minutes: 170
         # Pin privileged third-party actions to an immutable commit.
         # 13a9ddb = v0.0.15. Verify before bumping:
@@ -62,11 +64,12 @@ jobs:
         with:
           ZAI_API_KEY: ${{ env.ZAI_API_KEY }}
           # Owner-approved GoodPrompt receives PR diffs and this gateway key.
-          # The pinned action supports ZAI_API_URL; verify before changing it.
+          # Verify ZAI_API_URL support before changing the action pin or URL.
           ZAI_API_URL: https://prompt.pyramid-deliveries.ch/v1/chat/completions
           ZAI_MODEL: review-deep
           ZAI_MODEL_FAST: review-initial
           ZAI_MAX_OUTPUT_TOKENS: 32768
+          # GoodPrompt allows 30 minutes per request; 31 adds network margin.
           ZAI_REQUEST_TIMEOUT_SECONDS: 1860
           # A follow-up round reviews the delta since the last fully reviewed
           # head plus a bounded rotating sample of the rest, so a PR that gets
