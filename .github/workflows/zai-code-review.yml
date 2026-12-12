@@ -61,6 +61,8 @@ jobs:
         uses: L-K-M/zai-code-review@e0c11ca1ac9ed723dffe956e29fd412bb01308b0
         with:
           ZAI_API_KEY: ${{ env.ZAI_API_KEY }}
+          # Owner-approved GoodPrompt receives PR diffs and this gateway key.
+          # The pinned action supports ZAI_API_URL; verify before changing it.
           ZAI_API_URL: https://prompt.pyramid-deliveries.ch/v1/chat/completions
           ZAI_MODEL: review-deep
           ZAI_MODEL_FAST: review-initial
@@ -133,4 +135,4 @@ jobs:
 
       - name: Skip when GoodPrompt key is unavailable
         if: ${{ env.ZAI_API_KEY == '' }}
-        run: echo "Skipping GoodPrompt review because GOODPROMPT_API_KEY is not configured."
+        run: echo "::warning title=GoodPrompt review skipped::GOODPROMPT_API_KEY is not configured; automated review is disabled for this PR."
