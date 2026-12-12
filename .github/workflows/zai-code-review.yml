@@ -59,7 +59,6 @@ jobs:
         # Measure full PRs before relying on this budget for large changes.
         timeout-minutes: 170
         # Pin privileged third-party actions to an immutable commit.
-        # 13a9ddb = v0.0.15. Verify before bumping:
         uses: L-K-M/zai-code-review@e0c11ca1ac9ed723dffe956e29fd412bb01308b0
         with:
           ZAI_API_KEY: ${{ env.ZAI_API_KEY }}
