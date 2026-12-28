@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     name: Build Alan.app
+    # GitHub has few Mac machines. Only releases and runs started by hand use
+    # them: gh workflow run ci.yml --ref <branch>
+    if: github.event_name == 'workflow_dispatch'
     # The project's deployment target is macOS 15.7, which needs a newer SDK
     # than the macos-15 image's default Xcode provides.
     runs-on: macos-26
